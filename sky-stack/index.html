@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#4aa3ff" />
+    <title>Sky Stack</title>
+    <script type="module" crossorigin src="./assets/index-CKTfago1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bc532cJx.css">
+  </head>
+  <body>
+    <div id="studio-intro"><video src="intro/acow-intro.mp4" playsinline preload="auto" disablepictureinpicture></video></div>
+    <canvas id="game"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <button id="btn-pause" class="icon-btn" aria-label="Pausar" data-i18n-aria="hud.pause">II</button>
+        <div class="score-box"><div id="score">0</div><div class="score-unit" data-i18n="hud.unit">andares</div></div>
+        <div class="coins-pill"><span class="star">★</span><span id="hud-coins">0</span></div>
+      </div>
+      <div id="hud-sub"><span class="floors-pill hidden">🏢 <b id="hud-floors">0</b></span> <span id="hud-zone"></span> <span id="hud-misses" class="miss-pill" aria-label="blocos"></span> <span id="hud-storm" class="storm-pill hidden">⛈ <b id="hud-storm-s">0</b> 🧱</span></div>
+      <div id="combo-badge" class="combo-badge hidden" aria-live="polite"></div>
+      <div id="powers"></div>
+      <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-tip"></div></div>
+      <div id="hint" class="hidden"><div class="hand"></div><span data-i18n="hud.hint">TOQUE para soltar o bloco</span></div>
+    </div>
+
+    <section id="menu" class="screen">
+      <div class="menu-top">
+        <button id="btn-wheel" class="wheel-btn"><span id="wheel-label" data-i18n="menu.wheel">🎡 ROLETA</span><b class="wheel-badge" data-i18n="menu.wheelBadge">GRÁTIS</b></button>
+        <button id="btn-settings" class="icon-btn menu-gear" aria-label="Configurações" data-i18n-aria="menu.settingsAria">⚙</button>
+      </div>
+      <h1>SKY<br /><span>STACK</span></h1>
+      <p class="sub" data-i18n="menu.sub">Empilhe até a galáxia</p>
+      <div class="menu-stats">
+        <div id="menu-streak" class="streak"></div>
+        <div class="menu-best"><span data-i18n="menu.best">Recorde</span> <b id="menu-best">0</b></div>
+      </div>
+      <button id="btn-play" class="btn primary play-big" data-i18n="menu.play">JOGAR</button>
+      <button id="btn-daily" class="btn daily challenge-btn"><span data-i18n="menu.daily">🏗️ DESAFIO DIÁRIO</span> <b class="daily-badge" data-i18n="challenge.badge">NOVO</b></button>
+      <div class="menu-tiles">
+        <button id="btn-shop" class="tile"><span class="tile-ic">★</span><span data-i18n="menu.shopTile">Cow'Shop</span></button>
+        <button id="btn-goals" class="tile"><span class="tile-ic">🎯</span><span data-i18n="menu.goalsTile">Missões</span></button>
+        <button id="btn-ranking" class="tile"><span class="tile-ic">🏆</span><span data-i18n="menu.rankingTile">Ranking</span></button>
+      </div>
+      <button id="btn-privacy" class="btn small hidden" data-i18n="menu.privacy">Consentimento</button>
+      <a id="link-policy" class="policy-link" href="https://markantos69.github.io/sky-stack-privacidade/" target="_blank" rel="noopener" data-i18n="menu.policy">Política de privacidade</a>
+    </section>
+
+    <section id="loadout" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-loadout-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">⬅ Voltar</button>
+        <h2 data-i18n="loadout.title">🎒 Mochila</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <p id="loadout-sub" class="sub"></p>
+      <div class="stats"><div>★ <b id="loadout-coins">0</b></div></div>
+      <div id="loadout-cards"></div>
+      <p id="loadout-msg" class="sub"></p>
+      <div id="topup" class="topup hidden">
+        <div class="topup-sheet">
+          <b id="topup-title"></b>
+          <p id="topup-text" class="sub"></p>
+          <div id="topup-packs"></div>
+          <p id="topup-msg" class="tiny"></p>
+          <button id="btn-topup-cancel" class="btn small" data-i18n="topup.cancel">Agora não</button>
+        </div>
+      </div>
+      <button id="btn-loadout-play" class="btn primary" data-i18n="menu.play">JOGAR</button>
+    </section>
+
+    <section id="paused" class="screen hidden">
+      <h2 data-i18n="paused.title">Pausado</h2>
+      <button id="btn-resume" class="btn primary" data-i18n="paused.resume">CONTINUAR</button>
+      <button id="btn-pause-settings" class="btn" data-i18n="paused.settings">CONFIGURAÇÕES</button>
+      <button id="btn-quit" class="btn" data-i18n="common.menu">MENU</button>
+    </section>
+
+    <section id="choose" class="screen hidden">
+      <h2 data-i18n="choose.title">Escolha o bloco</h2>
+      <p id="choose-sub" class="sub"></p>
+      <div id="choose-cards"></div>
+    </section>
+
+    <section id="continue" class="screen hidden">
+      <h2 data-i18n="continue.title">Quase!</h2>
+      <p class="sub" data-i18n="continue.sub">A torre volta como estava</p>
+      <button id="btn-continue" class="btn primary"><span id="continue-label">❤ USAR VIDA</span> <small id="continue-tag"></small></button>
+      <button id="btn-continue-buy" class="btn gold hidden"><span id="continue-buy-label"></span> <small id="continue-buy-note"></small></button>
+      <button id="btn-continue-ad" class="btn ad hidden" data-i18n="continue.ad">📺 CONTINUAR VENDO ANÚNCIO</button>
+      <p id="continue-msg" class="tiny"></p>
+      <p id="continue-limit" class="tiny"></p>
+      <button id="btn-skip" class="btn" data-i18n="continue.skip">Não, obrigado</button>
+    </section>
+
+    <section id="over" class="screen hidden">
+      <h2 id="over-title" data-i18n="over.title">Desabou!</h2>
+      <div id="new-best" class="badge hidden">NOVO RECORDE!</div>
+      <div id="over-rank" class="badge rank hidden"></div>
+      <div class="big" id="over-score">0</div>
+      <div class="sub" id="over-cause"></div>
+      <div id="over-grid" class="grid hidden"></div>
+      <div class="stats"><div><span data-i18n="menu.best">Recorde</span> <b id="over-best">0</b></div><div>★ +<b id="over-coins">0</b></div></div>
+      <ul id="over-rewards"></ul>
+      <button id="btn-double" class="btn gold hidden">×2 ★</button>
+      <p id="over-ranks" class="over-ranks hidden"></p>
+      <button id="btn-retry" class="btn primary" data-i18n="over.retry">DE NOVO</button>
+      <button id="btn-over-loadout" class="btn" data-i18n="loadout.title">🎒 Mochila</button>
+      <button id="btn-share" class="btn share" data-i18n="over.share">📤 DESAFIAR AMIGOS</button>
+      <button id="btn-over-ranking" class="btn hidden" data-i18n="rank.view">🏆 Ver ranking</button>
+      <button id="btn-menu" class="btn" data-i18n="common.menu">MENU</button>
+    </section>
+
+    <section id="settings" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-settings-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">⬅ Voltar</button>
+        <h2 data-i18n="settings.title">Configurações</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div class="setting">
+        <label for="vol-music"><span data-i18n="settings.music">♫ Música</span><b id="vol-music-val">100%</b></label>
+        <input id="vol-music" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <div class="setting">
+        <label for="vol-sfx"><span data-i18n="settings.sfx">🔊 Efeitos</span><b id="vol-sfx-val">100%</b></label>
+        <input id="vol-sfx" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <button id="btn-vibration" class="setting toggle" role="switch" aria-checked="true"><span data-i18n="settings.vibration">📳 Vibração</span><i></i></button>
+      <button id="btn-notifications" class="setting toggle" role="switch" aria-checked="true"><span data-i18n="settings.notifications">🔔 Lembretes</span><i></i></button>
+      <button id="btn-reduced-fx" class="setting toggle" role="switch" aria-checked="false"><span data-i18n="settings.reducedFx">🌙 Efeitos reduzidos</span><i></i></button>
+      <button id="btn-lang" class="setting toggle lang"><span data-i18n="settings.lang">🌐 Idioma</span><b data-i18n="settings.langValue">Português</b></button>
+    </section>
+
+    <section id="wheel" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-wheel-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">⬅ Voltar</button>
+        <h2 data-i18n="wheel.title">Roleta da sorte</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <p class="sub" data-i18n="wheel.sub">Um giro grátis a cada 6 horas</p>
+      <div class="wheel-box">
+        <canvas id="wheel-canvas" width="600" height="600"></canvas>
+        <div class="wheel-pointer"></div>
+        <div class="wheel-hub"></div>
+      </div>
+      <p id="wheel-result" class="wheel-result"></p>
+      <button id="btn-spin" class="btn primary" data-i18n="wheel.spin">GIRAR!</button>
+    </section>
+
+    <section id="challenge" class="screen paged opaque hidden">
+      <header class="screen-head">
+        <button id="btn-challenge-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">⬅ Voltar</button>
+        <h2 data-i18n="challenge.title">Desafio do dia</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div id="ch-play" class="ch-block">
+        <h3 id="ch-date" class="ch-date"></h3>
+        <p id="ch-streak" class="ch-streak"></p>
+        <div id="ch-play-podium" class="podium"></div>
+        <button id="btn-ch-play" class="btn primary" data-i18n="menu.play">JOGAR</button>
+        <button id="btn-ch-play-ranking" class="btn-link" data-i18n="challenge.ranking">Ranking do desafio</button>
+        <p id="ch-ends" class="tiny"></p>
+      </div>
+      <div id="ch-done" class="ch-block hidden">
+        <div class="ch-result">
+          <b id="ch-score">0</b>
+          <span id="ch-floors"></span>
+          <span id="ch-rank" class="ch-rank"></span>
+        </div>
+        <p id="ch-msg" class="sub"></p>
+        <div id="ch-podium" class="podium"></div>
+        <div id="ch-near" class="near hidden"></div>
+        <p id="ch-next" class="tiny"></p>
+        <button id="btn-ch-share" class="btn share" data-i18n="over.share">📤 DESAFIAR AMIGOS</button>
+        <button id="btn-ch-ranking" class="btn-link" data-i18n="rank.view">🏆 Ver ranking</button>
+      </div>
+    </section>
+
+    <section id="world" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-world-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">⬅ Voltar</button>
+        <h2 data-i18n="ranking.title">Ranking</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div id="world-tabs" class="tabs" role="tablist">
+        <button data-tab="today" role="tab" data-i18n="rank.today">Hoje</button>
+        <button data-tab="week" role="tab" data-i18n="rank.week">Semana</button>
+        <button data-tab="all" role="tab" data-i18n="rank.all">Sempre</button>
+        <button data-tab="daily" role="tab" data-i18n="rank.daily">Desafio</button>
+        <button data-tab="league" role="tab" class="hidden" data-i18n="rank.league">Liga</button>
+      </div>
+      <div id="world-state" class="world-state">
+        <p id="world-msg" class="sub"></p>
+        <button id="btn-world-signin" class="btn primary hidden"></button>
+      </div>
+      <div id="world-podium" class="podium"></div>
+      <ol id="world-list"></ol>
+      <div id="world-near" class="near hidden"></div>
+      <div id="world-foot" class="world-foot">
+        <p id="world-resets" class="tiny"></p>
+        <button id="btn-world-mine" class="btn-link" data-i18n="rank.mine">Seus melhores</button>
+        <button id="btn-world-native" class="btn-link tiny"></button>
+      </div>
+    </section>
+
+    <section id="ranking" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-ranking-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">⬅ Voltar</button>
+        <h2 data-i18n="rank.mine">Seus melhores</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div class="stats"><div><span data-i18n="menu.best">Recorde</span> <b id="rank-best">0</b></div><div>★ <b id="rank-coins">0</b></div><div><span class="heart">❤</span> <b id="rank-lives">0</b></div></div>
+      <div class="sub" id="rank-zone" style="white-space:pre-line;text-align:center"></div>
+      <p class="sub" data-i18n="ranking.top10">Suas 10 melhores partidas</p>
+      <ol id="rank-list"></ol>
+      <p id="rank-empty" class="sub hidden" data-i18n="ranking.empty">Jogue uma partida para entrar no ranking!</p>
+    </section>
+
+    <section id="goals" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-goals-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">⬅ Voltar</button>
+        <h2 data-i18n="goals.title">Missões</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <h3 data-i18n="goals.daily">Missões de hoje</h3>
+      <ul id="mission-list" class="goal-list"></ul>
+      <p id="goals-bonus" class="sub"></p>
+      <p class="tiny" data-i18n="goals.reset">Novas missões amanhã</p>
+      <h3 data-i18n="goals.week">Missões da semana</h3>
+      <ul id="week-list" class="goal-list"></ul>
+      <p id="week-bonus" class="sub"></p>
+      <p id="week-reset" class="tiny"></p>
+      <h3 data-i18n="goals.streak">Sequência de dias</h3>
+      <ul id="streak-cal" class="streak-cal"></ul>
+      <p id="streak-freeze" class="tiny"></p>
+      <h3 id="ach-title"></h3>
+      <ul id="ach-list" class="goal-list"></ul>
+    </section>
+
+    <section id="shop" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-shop-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">⬅ Voltar</button>
+        <h2 data-i18n="shop.title">Cow'Shop</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div class="stats"><div>★ <b id="shop-coins">0</b></div></div>
+      <div id="shop-msg" class="sub"></div>
+      <div id="skin-sheet" class="topup hidden">
+        <div class="topup-sheet skin-sheet">
+          <img id="skin-sheet-img" class="skin-sheet-img" alt="" />
+          <b id="skin-sheet-name"></b>
+          <p id="skin-sheet-perk" class="sub skin-sheet-perk"></p>
+          <p id="skin-sheet-msg" class="tiny"></p>
+          <button id="btn-skin-sheet-act" class="btn primary"></button>
+          <button id="btn-skin-sheet-close" class="btn small" data-i18n="shop.close">Fechar</button>
+        </div>
+      </div>
+      <h3 data-i18n="shop.skins">Prédios</h3>
+      <button id="btn-prize" class="offer prize-offer"><div><b data-i18n="shop.prize">🎰 Prêmio surpresa</b><small id="prize-sub"></small></div><span class="price" id="prize-price"></span></button>
+      <div id="skins"></div>
+      <h3 data-i18n="shop.lives">Vidas</h3>
+      <button id="btn-buy-life" class="offer life-offer"><div><b data-i18n="shop.extraLife">❤ Vida extra</b><small id="life-sub"></small></div><span class="price" id="life-price"></span></button>
+      <h3 data-i18n="shop.offers">Pacotes</h3>
+      <div id="offers"></div>
+      <div id="store-status" class="tiny"></div>
+      <button id="btn-restore" class="link" data-i18n="shop.restore">Restaurar compras</button>
+    </section>
+
+    <div id="toast" class="hidden"></div>
+    <div id="reward-pop" class="pop hidden" role="dialog" aria-modal="true">
+      <div class="pop-card">
+        <h3 id="reward-title"></h3>
+        <ul id="reward-list"></ul>
+        <p id="reward-next" class="tiny"></p>
+        <button id="btn-reward-ok" class="btn primary" data-i18n="ladder.claim">PEGAR</button>
+      </div>
+    </div>
+  </body>
+</html>
