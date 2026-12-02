@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d24" />
+    <title>Orbit Hop</title>
+    <script type="module" crossorigin src="./assets/index-C6R4eWuo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B5EJBy9G.css">
+  </head>
+  <body>
+    <div id="studio-intro"><video src="intro/acow-intro.mp4" playsinline preload="auto" disablepictureinpicture></video></div>
+    <canvas id="game"></canvas>
+    <div id="exit-sheet" class="sheet exit-sheet hidden" role="dialog" aria-modal="true">
+      <div class="sheet-box">
+        <b data-i18n="exit.title">Sair do Orbit Hop?</b>
+        <small data-i18n="exit.sub">Seu progresso já está salvo.</small>
+        <button id="btn-exit-stay" class="btn primary" data-i18n="exit.stay">CONTINUAR JOGANDO</button>
+        <button id="btn-exit-leave" class="btn small" data-i18n="exit.leave">Sair</button>
+      </div>
+    </div>
+    <div id="help-sheet" class="sheet doc-sheet hidden" role="dialog" aria-modal="true">
+      <div class="sheet-box doc-box">
+        <button id="btn-help-close" class="sheet-x" aria-label="Fechar" data-i18n-aria="common.close">×</button>
+        <b data-i18n="help.title">Ajuda</b>
+        <input id="help-search" class="help-search" type="search" autocomplete="off" placeholder="Buscar" data-i18n-placeholder="help.search" />
+        <div id="help-list" class="help-list">
+            <details class="faq"><summary data-i18n="help.play.q"></summary><p data-i18n="help.play.a"></p></details>
+            <details class="faq"><summary data-i18n="help.stars.q"></summary><p data-i18n="help.stars.a"></p></details>
+            <details class="faq"><summary data-i18n="help.lives.q"></summary><p data-i18n="help.lives.a"></p></details>
+            <details class="faq"><summary data-i18n="help.powers.q"></summary><p data-i18n="help.powers.a"></p></details>
+            <details class="faq"><summary data-i18n="help.gear.q"></summary><p data-i18n="help.gear.a"></p></details>
+            <details class="faq"><summary data-i18n="help.daily.q"></summary><p data-i18n="help.daily.a"></p></details>
+            <details class="faq"><summary data-i18n="help.echo.q"></summary><p data-i18n="help.echo.a"></p></details>
+            <details class="faq"><summary data-i18n="help.friend.q"></summary><p data-i18n="help.friend.a"></p></details>
+            <details class="faq"><summary data-i18n="help.restore.q"></summary><p data-i18n="help.restore.a"></p></details>
+            <details class="faq"><summary data-i18n="help.progress.q"></summary><p data-i18n="help.progress.a"></p></details>
+        </div>
+        <small id="help-empty" class="hidden" data-i18n="help.empty">Nada encontrado.</small>
+      </div>
+    </div>
+    <div id="policy-sheet" class="sheet doc-sheet hidden" role="dialog" aria-modal="true">
+      <div class="sheet-box doc-box">
+        <button id="btn-policy-close" class="sheet-x" aria-label="Fechar" data-i18n-aria="common.close">×</button>
+        <b data-i18n="menu.policy">Política de privacidade</b>
+        <iframe id="policy-frame" class="policy-frame" title="Política de privacidade"></iframe>
+        <a id="policy-open" class="policy-link" target="_blank" rel="noopener" data-i18n="policy.openBrowser">Abrir no navegador</a>
+      </div>
+    </div>
+
+
+    <div id="thrust-tutorial" class="sheet unlock hidden" role="dialog" aria-modal="true">
+      <div class="unlock-box tutorial-box">
+        <small data-i18n="thrust.tutTitle">{@power-thruster} PROPULSOR</small>
+        <div id="thrust-tut-preview" class="tut-preview"></div>
+        <ol class="tut-steps">
+          <li data-i18n="thrust.step1">Segure a tela: o cometa gira mais rápido</li>
+          <li data-i18n="thrust.step2">Solte: ele salta para o próximo planeta</li>
+          <li data-i18n="thrust.step3">Gasta combustível: pegue mais pelo mapa</li>
+        </ol>
+        <button id="btn-thrust-tut-ok" class="btn primary" data-i18n="thrust.gotIt">ENTENDI</button>
+      </div>
+    </div>
+
+    <div id="login-card" class="sheet unlock hidden" role="dialog" aria-modal="true">
+      <div class="unlock-box login-box">
+        <small id="login-title"></small>
+        <ol id="login-days"></ol>
+        <p id="login-msg"></p>
+        <button id="btn-login-claim" class="btn primary" data-i18n="login.claim">PEGAR</button>
+        <button id="btn-login-recover" class="btn primary hidden" data-i18n="login.recover">Recuperar sequência</button>
+        <button id="btn-login-restart" class="btn small hidden" data-i18n="login.restart">Começar de novo</button>
+      </div>
+    </div>
+    <div id="reward-card" class="sheet unlock hidden" role="dialog" aria-modal="true">
+      <div class="unlock-box">
+        <small id="reward-title"></small>
+        <ul id="reward-lines"></ul>
+        <button id="btn-reward-claim" class="btn primary" data-i18n="ladder.claim">PEGAR</button>
+      </div>
+    </div>
+
+    <div id="need-stars" class="sheet hidden" role="dialog" aria-modal="true">
+      <div class="sheet-box">
+        <b id="need-stars-title"></b>
+        <small data-i18n="shop.needStarsSub">Pegue um pacote de CowStars ou continue jogando para juntar.</small>
+        <div id="need-stars-packs"></div>
+        <button id="btn-need-stars-close" class="btn small" data-i18n="common.notNow">Agora não</button>
+      </div>
+    </div>
+
+    <div id="coach" class="coach hidden" role="dialog" aria-live="polite">
+      <p id="coach-text"></p>
+      <div class="coach-actions">
+        <button id="btn-coach-skip" class="btn small coach-skip"></button>
+        <button id="btn-coach-go" class="btn primary"></button>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <button id="btn-pause" class="icon-btn" aria-label="Pausar" data-i18n-aria="hud.pause">II</button>
+          <button id="btn-hud-shop" class="icon-btn hud-shop" aria-label="Cow'Shop" data-i18n-aria="hud.shop">{@star}</button>
+        </div>
+        <div id="score">0</div>
+        <div class="coins-pill"><span class="star">{@star}</span><span id="hud-coins">0</span></div>
+      </div>
+      <div id="hud-sector"></div>
+      <div id="rival" class="hidden"></div>
+      <div id="run-tag" class="hidden"></div>
+      <div id="fuel" class="fuel hidden"><i></i></div>
+      <div id="powers"></div>
+      <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-tip"></div></div>
+      <div id="sector-goals" class="sgoals hidden"><b id="sgoals-title"></b><span id="sgoals-stars"></span><small id="sgoals-line"></small></div>
+      <div id="hint" data-i18n="hud.hint">Toque para saltar</div>
+      <div id="boost-bar"></div>
+      <button id="btn-reverse" class="reverse-btn" aria-label="Inverter órbita" data-i18n-aria="hud.reverse">{@reverse}</button>
+    </div>
+
+    <section id="menu" class="screen">
+      <div class="menu-top">
+        <button id="btn-wheel" class="wheel-btn"><span data-i18n="menu.wheel">{@wheel} ROLETA</span><b id="wheel-badge" class="wheel-badge" data-i18n="menu.wheelBadge">1 GRÁTIS</b></button>
+        <button id="btn-settings" class="icon-btn menu-gear" aria-label="Configurações" data-i18n-aria="menu.settingsAria">{@gear}</button>
+      </div>
+      <h1>ORBIT<br /><span>HOP</span></h1>
+      <p class="sub" data-i18n="menu.sub">Salte de planeta em planeta</p>
+      <button id="btn-play" class="btn primary play-big" data-i18n="menu.play">JOGAR</button>
+      <button id="btn-challenge" class="btn challenge-btn"><span data-i18n="challenge.button">{@trophy} DESAFIO DO DIA</span><span id="challenge-badge" class="new-badge" data-i18n="common.new">NOVO</span></button>
+      <button id="btn-echo" class="btn echo-btn"><span data-i18n="echo.button">{@ghost} MODO ECO</span><small data-i18n="echo.sub">Seu maior inimigo é você</small></button>
+      <div class="menu-tiles">
+        <button id="btn-shop" class="tile"><span class="tile-ic">{@star}</span><span data-i18n="menu.shopTile">Cow'Shop</span></button>
+        <button id="btn-goals" class="tile"><span class="tile-ic">{@target}</span><span data-i18n="menu.goalsTile">Missões</span></button>
+        <button id="btn-ranking" class="tile"><span class="tile-ic">{@medal}</span><span data-i18n="menu.rankingTile">Ranking</span></button>
+      </div>
+      <div class="menu-row">
+        <button id="btn-adventure" class="btn small adventure-btn soon"><span data-i18n="adventure.button">{@globe} Aventura</span><b class="soon-badge" data-i18n="adventure.soon">EM BREVE</b></button>
+        <button id="btn-friend-open" class="btn small friend-open" data-i18n="friend.open">{@target} Desafio de amigo</button>
+      </div>
+      <div id="friend-sheet" class="sheet friend-sheet hidden" role="dialog" aria-modal="true">
+        <div class="sheet-box">
+          <button id="btn-friend-close" class="sheet-x" aria-label="Fechar" data-i18n-aria="common.close">×</button>
+          <b data-i18n="friend.title">Desafio de amigo</b>
+          <small data-i18n="friend.hint">Cole o código que seu amigo mandou: você joga os mesmos planetas e tenta passar a pontuação dele.</small>
+          <div class="friend-row">
+          <input id="friend-code" class="friend-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="OH-XXXXXX-XX" maxlength="500" />
+          <button id="btn-friend-paste" class="btn small friend-paste" data-i18n="friend.paste">COLAR</button>
+          </div>
+          <small id="friend-error" class="friend-error hidden" data-i18n="friend.invalid">Código inválido. Confira e tente de novo.</small>
+          <button id="btn-friend-play" class="btn primary" data-i18n="menu.play">JOGAR</button>
+        </div>
+      </div>
+      <button id="btn-privacy" class="btn small hidden" data-i18n="menu.privacy">Consentimento</button>
+      <div id="wheel-sheet" class="sheet wheel-sheet hidden" role="dialog" aria-modal="true">
+        <div class="wheel-box">
+          <button id="btn-wheel-close" class="sheet-x" aria-label="Fechar" data-i18n-aria="common.close">×</button>
+          <b data-i18n="wheel.title">{@wheel} Roleta da sorte</b>
+          <div class="wheel-wrap"><canvas id="wheel-canvas"></canvas><i class="wheel-pointer"></i></div>
+          <div id="wheel-result" class="wheel-result"></div>
+          <button id="btn-wheel-spin" class="btn primary" data-i18n="wheel.spin">GIRAR</button>
+        </div>
+      </div>
+      <a id="link-policy" class="policy-link" href="https://markantos69.github.io/orbit-hop-privacidade/" target="_blank" rel="noopener" data-i18n="menu.policy">Política de privacidade</a>
+    </section>
+
+    <section id="challenge" class="screen page hidden">
+      <header class="topbar"><button id="btn-challenge-back" class="back-btn" data-i18n="common.backTop">← Voltar</button><h2 data-i18n="challenge.screenTitle">Desafio do dia</h2><span class="topbar-end"></span></header>
+      <div class="challenge-body">
+        <div id="challenge-info" class="challenge-info"></div>
+        <div id="challenge-podium" class="mini-podium"></div>
+        <ol id="challenge-top" class="rank-rows"></ol>
+        <small id="challenge-gap" class="challenge-gap"></small>
+        <button id="btn-challenge-go" class="btn primary" data-i18n="challenge.play">JOGAR</button>
+        <button id="btn-challenge-share" class="btn small hidden" data-i18n="over.share">COMPARTILHAR</button>
+        <button id="btn-challenge-rank" class="link hidden" data-i18n="challenge.viewRank">{@trophy} Ranking do desafio</button>
+        <small id="challenge-next" class="tiny"></small>
+      </div>
+    </section>
+
+    <section id="paused" class="screen hidden">
+      <h2 data-i18n="paused.title">Pausado</h2>
+      <button id="btn-resume" class="btn primary" data-i18n="paused.resume">CONTINUAR</button>
+      <button id="btn-pause-shop" class="btn" data-i18n="paused.shop">COW'SHOP</button>
+      <button id="btn-pause-settings" class="btn" data-i18n="paused.settings">CONFIGURAÇÕES</button>
+      <button id="btn-quit" class="btn" data-i18n="common.menu">MENU</button>
+    </section>
+
+    <section id="continue" class="screen hidden">
+      <h2 data-i18n="continue.title">Quase!</h2>
+      <p class="sub" data-i18n="continue.sub">Continue de onde parou</p>
+      <button id="btn-continue" class="btn primary"><span id="continue-label">{@heart} USAR VIDA</span> <small id="continue-tag"></small></button>
+      <button id="btn-continue-ad" class="btn ad hidden" data-i18n="continue.ad">{@ad} CONTINUAR VENDO ANÚNCIO</button>
+      <p id="continue-limit" class="tiny"></p>
+      <button id="btn-skip" class="btn" data-i18n="continue.skip">Não, obrigado</button>
+    </section>
+
+    <section id="over" class="screen hidden">
+      <h2 id="over-title" data-i18n="over.title">Fim de jogo</h2>
+      <div id="new-best" class="badge hidden" data-i18n="over.newBest">NOVO RECORDE!</div>
+      <div id="over-rank" class="badge rank hidden"></div>
+      <div class="big" id="over-score">0</div>
+      <div class="sub" id="over-cause"></div>
+      <div class="stats"><div><span data-i18n="menu.best">Recorde</span> <b id="over-best">0</b></div><div>{@star} +<b id="over-coins">0</b></div></div>
+      <p id="over-ranks" class="over-ranks hidden"></p>
+      <div id="over-challenge" class="hidden">
+        <b id="over-challenge-title"></b>
+        <span id="over-challenge-rank"></span>
+        <small id="over-challenge-near"></small>
+      </div>
+      <p id="over-friend" class="over-friend hidden"></p>
+      <ul id="over-rewards"></ul>
+      <p id="over-fuel" class="over-fuel hidden"></p>
+      <button id="btn-double" class="btn small double hidden"></button>
+      <button id="btn-retry" class="btn primary" data-i18n="over.retry">DE NOVO</button>
+      <button id="btn-share" class="btn small" data-i18n="over.share">COMPARTILHAR</button>
+      <button id="btn-over-ranking" class="btn small hidden" data-i18n="rank.view">{@trophy} Ver ranking</button>
+      <button id="btn-menu" class="btn" data-i18n="common.menu">MENU</button>
+      <div id="unlock-card" class="sheet unlock hidden" role="dialog" aria-modal="true">
+        <div class="unlock-box">
+          <small data-i18n="over.newComet">{@comet} NOVO COMETA!</small>
+          <div id="unlock-dot"></div>
+          <b id="unlock-name"></b>
+          <small data-i18n="over.newCometTap">Toque para continuar</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="screen page hidden">
+      <header class="topbar"><button id="btn-settings-back" class="back-btn" data-i18n="common.backTop">← Voltar</button><h2 data-i18n="settings.title">Configurações</h2><span class="topbar-end"></span></header>
+      <div class="setting">
+        <label for="vol-music"><span data-i18n="settings.music">{@music} Música</span><b id="vol-music-val">100%</b></label>
+        <input id="vol-music" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <div class="setting">
+        <label for="vol-sfx"><span data-i18n="settings.sfx">{@sound} Efeitos</span><b id="vol-sfx-val">100%</b></label>
+        <input id="vol-sfx" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <button id="btn-vibration" class="setting toggle" role="switch" aria-checked="true"><span data-i18n="settings.vibration">{@vibrate} Vibração</span><i></i></button>
+      <button id="btn-reduce-motion" class="setting toggle" role="switch" aria-checked="false"><span data-i18n="settings.reduceMotion">{@moon} Reduzir tremor/flash</span><i></i></button>
+      <button id="btn-left-handed" class="setting toggle" role="switch" aria-checked="false"><span data-i18n="settings.leftHanded">{@hand} Botões à esquerda</span><i></i></button>
+      <button id="btn-dev-abyss" class="btn small hidden" data-i18n="dev.abyss">TESTE: começar no Abismo</button>
+      <button id="btn-lang" class="setting toggle lang"><span data-i18n="settings.lang">{@globe} Idioma</span><b data-i18n="settings.langValue">Português</b></button>
+      <button id="btn-confirm-exit" class="setting toggle android-only" role="switch" aria-checked="true"><span data-i18n="settings.confirmExit">{@check} Confirmar ao sair</span><i></i></button>
+      <div class="settings-links">
+        <button id="btn-rate" class="btn small" data-i18n="settings.rate">{@star} Avaliar o jogo</button>
+        <button id="btn-share-app" class="btn small" data-i18n="settings.shareApp">{@up} Compartilhar o jogo</button>
+        <button id="btn-help" class="btn small" data-i18n="settings.help">{@target} Ajuda</button>
+        <button id="btn-policy" class="btn small" data-i18n="menu.policy">Política de privacidade</button>
+      </div>
+    </section>
+
+    <section id="ranking" class="screen page hidden">
+      <header class="topbar"><button id="btn-ranking-back" class="back-btn" data-i18n="common.backTop">← Voltar</button><h2 data-i18n="rank.best">Seus melhores</h2><span class="topbar-end"></span></header>
+      <div class="stats"><div><span data-i18n="menu.best">Recorde</span> <b id="rank-best">0</b></div><div>{@star} <b id="rank-coins">0</b></div><div><span class="heart">{@heart}</span> <b id="rank-lives">0</b></div></div>
+      <div class="sub" id="rank-sector">Setor máximo: 1</div>
+      <ol id="rank-list"></ol>
+      <p id="rank-empty" class="sub hidden" data-i18n="ranking.empty">Jogue uma partida para entrar no ranking!</p>
+    </section>
+
+    <section id="world" class="screen page hidden">
+      <header class="topbar"><button id="btn-world-back" class="back-btn" data-i18n="common.backTop">← Voltar</button><h2 data-i18n="rank.title">Ranking</h2><span class="topbar-end"></span></header>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="today" role="tab" data-i18n="rank.today">Hoje</button>
+        <button class="tab" data-tab="week" role="tab" data-i18n="rank.week">Semana</button>
+        <button class="tab" data-tab="all" role="tab" data-i18n="rank.all">Sempre</button>
+        <button class="tab" data-tab="daily" role="tab" data-i18n="rank.daily">Desafio</button>
+        <button class="tab hidden" data-tab="league" role="tab" data-i18n="rank.league">Liga</button>
+      </div>
+      <div id="rank-status" class="rank-status"></div>
+      <div id="podium"></div>
+      <ol id="world-list" class="rank-rows"></ol>
+      <div id="near-you" class="hidden">
+        <h3 data-i18n="rank.around">Perto de você</h3>
+        <ol id="near-list" class="rank-rows"></ol>
+        <p id="near-gap" class="sub"></p>
+      </div>
+      <div id="rank-footer" class="rank-footer"></div>
+      <button id="btn-local-best" class="link hidden" data-i18n="rank.bestLink">{@medal} Seus melhores</button>
+      <button id="btn-world-native" class="link" data-i18n="world.native">Abrir tela completa</button>
+    </section>
+
+    <section id="goals" class="screen page hidden">
+      <header class="topbar"><button id="btn-goals-back" class="back-btn" data-i18n="common.backTop">← Voltar</button><h2 data-i18n="goals.title">Missões</h2><span class="topbar-end"></span></header>
+      <h3 data-i18n="goals.daily">Missões de hoje</h3>
+      <ul id="mission-list" class="goal-list"></ul>
+      <p id="goals-bonus" class="sub"></p>
+      <p class="tiny" data-i18n="goals.reset">Novas missões amanhã</p>
+      <h3 id="ach-title"></h3>
+      <ul id="ach-list" class="goal-list"></ul>
+    </section>
+
+    <section id="shop" class="screen page hidden">
+      <header class="topbar"><button id="btn-shop-back" class="back-btn" data-i18n="common.backTop">← Voltar</button><h2 data-i18n="shop.title">Cow'Shop</h2><span class="topbar-end"></span></header>
+      <div class="stats"><div>{@star} <b id="shop-coins">0</b></div></div>
+      <button id="hangar" class="hangar">
+        <span id="hangar-preview" class="hangar-preview"></span>
+        <span class="hangar-info">
+          <small data-i18n="hangar.title">Seu cometa</small>
+          <b id="hangar-name"></b>
+          <small id="hangar-level"></small>
+          <span id="hangar-gear" class="gear-slots"></span>
+        </span>
+      </button>
+      <div class="tabs shop-tabs" role="tablist">
+        <button class="tab" data-shop="comets" role="tab" data-i18n="shop.tabComets">Cometas</button>
+        <button class="tab" data-shop="powers" role="tab" data-i18n="shop.tabPowers">Poderes</button>
+        <button class="tab" data-shop="gear" role="tab" data-i18n="shop.tabGear">Equip.</button>
+        <button class="tab" data-shop="offers" role="tab" data-i18n="shop.tabOffers">Ofertas</button>
+      </div>
+      <div id="shop-msg" class="sub"></div>
+      <div id="skin-sheet" class="sheet hidden" role="dialog" aria-modal="true">
+        <div class="sheet-box skin-box">
+          <div id="skin-sheet-dot"></div>
+          <b id="skin-sheet-name"></b>
+          <small id="skin-sheet-level"></small>
+          <ul id="skin-sheet-perks"></ul>
+          <small id="skin-sheet-earn"></small>
+          <div id="skin-sheet-actions"></div>
+          <small id="skin-sheet-next"></small>
+          <button id="btn-skin-sheet-close" class="btn small" data-i18n="common.close">Fechar</button>
+        </div>
+      </div>
+      <div id="gear-sheet" class="sheet hidden" role="dialog" aria-modal="true">
+        <div class="sheet-box skin-box">
+          <div id="gear-sheet-dot"></div>
+          <b id="gear-sheet-name"></b>
+          <small id="gear-sheet-level"></small>
+          <p id="gear-sheet-desc"></p>
+          <div id="gear-sheet-actions"></div>
+          <small id="gear-sheet-msg" class="gear-sheet-msg"></small>
+          <button id="btn-gear-sheet-close" class="btn small" data-i18n="common.close">Fechar</button>
+        </div>
+      </div>
+      <div class="shop-pane" data-pane="comets">
+        <div id="skins"></div>
+      </div>
+      <div class="shop-pane" data-pane="powers">
+        <button id="btn-buy-life" class="offer life-offer"><div><b data-i18n="shop.extraLife">{@heart} Vida extra</b><small id="life-sub"></small></div><span class="price" id="life-price"></span></button>
+        <p class="tiny" data-i18n="shop.boostsSub">Use pelo botão à direita durante a partida · até 30 por partida</p>
+        <div id="boost-offers"></div>
+      </div>
+      <div class="shop-pane" data-pane="gear">
+        <p class="tiny" id="gear-slots-info"></p>
+        <div id="gear-offers"></div>
+      </div>
+      <div class="shop-pane" data-pane="offers">
+        <div id="offers"></div>
+        <div id="store-status" class="tiny"></div>
+        <button id="btn-restore" class="link" data-i18n="shop.restore">Restaurar compras</button>
+      </div>
+    </section>
+
+  </body>
+</html>
