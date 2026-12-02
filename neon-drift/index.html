@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#07040f" />
+    <title>Neon Drift</title>
+    <script type="module" crossorigin src="./assets/index-CIPdPmjN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BnWmPc1S.css">
+  </head>
+  <body>
+    <div id="studio-intro"><video src="intro/acow-intro.mp4" playsinline preload="auto" disablepictureinpicture></video></div>
+    <canvas id="game"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-btns">
+          <button id="btn-pause" class="icon-btn" aria-label="Pausar" data-i18n-aria="hud.pause">II</button>
+          <button id="btn-hud-shop" class="icon-btn" aria-label="Cow'Shop" data-i18n-aria="hud.shop">{@cart}</button>
+        </div>
+        <div id="score">0</div>
+        <div class="coins-pill"><span class="star">{@star}</span><span id="hud-coins">0</span></div>
+      </div>
+      <div id="hud-zone"></div>
+      <div id="hud-rival" class="hidden"></div>
+      <div id="powers"></div>
+      <div id="boost-bar" class="hidden"></div>
+      <button id="steer-left" class="steer-btn left hidden" aria-label="Esquerda" data-i18n-aria="hud.left">&#8592;</button>
+      <button id="steer-right" class="steer-btn right hidden" aria-label="Direita" data-i18n-aria="hud.right">&#8594;</button>
+      <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-tip"></div></div>
+      <div id="hint" class="hidden"><div class="hand"></div><span data-i18n="hud.hint">SEGURE para curvar</span></div>
+      <div id="hold-ring"></div>
+    </div>
+
+    <section id="menu" class="screen">
+      <div class="menu-top">
+        <button id="btn-wheel" class="wheel-btn"><span data-i18n="menu.wheel">{@wheel} ROLETA</span><b id="wheel-badge" class="wheel-badge" data-i18n="menu.wheelBadge">1 GRÁTIS</b></button>
+        <button id="btn-settings" class="icon-btn menu-gear" aria-label="Configurações" data-i18n-aria="menu.settingsAria">{@gear}</button>
+      </div>
+      <h1>NEON<br /><span>DRIFT</span></h1>
+      <p class="sub" data-i18n="menu.sub">Segure. Derrape. Não bata.</p>
+      <div id="menu-streak" class="streak"></div>
+      <div class="menu-best"><span data-i18n="menu.best">Recorde</span> <b id="menu-best">0</b></div>
+      <button id="btn-play" class="btn primary play-big" data-i18n="menu.play">JOGAR</button>
+      <button id="btn-daily" class="btn daily challenge-btn"><span data-i18n="menu.daily">{@flag} DESAFIO DO DIA</span><span class="new-badge" data-i18n="common.new">NOVO</span></button>
+      <div class="menu-tiles">
+        <button id="btn-shop" class="tile"><span class="tile-ic">{@star}</span><span data-i18n="menu.shopTile">Cow'Shop</span></button>
+        <button id="btn-goals" class="tile"><span class="tile-ic">{@target}</span><span data-i18n="menu.goalsTile">Missões</span><small id="menu-goals" class="tile-tag"></small></button>
+        <button id="btn-ranking" class="tile"><span class="tile-ic">{@trophy}</span><span data-i18n="menu.rankingTile">Ranking</span></button>
+      </div>
+      <button id="btn-privacy" class="btn small hidden" data-i18n="menu.privacy">Consentimento</button>
+      <div id="wheel-sheet" class="sheet wheel-sheet hidden" role="dialog" aria-modal="true">
+        <div class="wheel-box">
+          <button id="btn-wheel-close" class="sheet-x" aria-label="Fechar" data-i18n-aria="common.close">×</button>
+          <b data-i18n="wheel.title">{@wheel} Roleta da sorte</b>
+          <div class="wheel-wrap"><canvas id="wheel-canvas"></canvas><i class="wheel-pointer"></i></div>
+          <div id="wheel-result" class="wheel-result"></div>
+          <button id="btn-wheel-spin" class="btn primary" data-i18n="wheel.spin">GIRAR</button>
+        </div>
+      </div>
+      <a id="link-policy" class="policy-link" href="https://markantos69.github.io/neon-drift-privacidade/" target="_blank" rel="noopener" data-i18n="menu.policy">Política de privacidade</a>
+    </section>
+
+    <section id="paused" class="screen hidden">
+      <h2 data-i18n="paused.title">Pausado</h2>
+      <button id="btn-resume" class="btn primary" data-i18n="paused.resume">CONTINUAR</button>
+      <button id="btn-pause-shop" class="btn" data-i18n="paused.shop">COW'SHOP</button>
+      <button id="btn-pause-settings" class="btn" data-i18n="paused.settings">CONFIGURAÇÕES</button>
+      <button id="btn-quit" class="btn" data-i18n="common.menu">MENU</button>
+    </section>
+
+    <section id="continue" class="screen hidden">
+      <h2 data-i18n="continue.title">Quase!</h2>
+      <p class="sub" data-i18n="continue.sub">Continue de onde parou</p>
+      <button id="btn-continue" class="btn primary"><span id="continue-label">{@heart} USAR VIDA</span> <small id="continue-tag"></small></button>
+      <button id="btn-continue-ad" class="btn ad hidden" data-i18n="continue.ad">{@ad} CONTINUAR VENDO ANÚNCIO</button>
+      <p id="continue-limit" class="tiny"></p>
+      <button id="btn-skip" class="btn" data-i18n="continue.skip">Não, obrigado</button>
+    </section>
+
+    <section id="over" class="screen hidden">
+      <h2 id="over-title" data-i18n="over.title">Bateu!</h2>
+      <div id="new-best" class="badge hidden">NOVO RECORDE!</div>
+      <div id="over-rank" class="badge rank hidden"></div>
+      <div class="big" id="over-score">0</div>
+      <div class="sub" id="over-cause"></div>
+      <div class="stats"><div><span data-i18n="menu.best">Recorde</span> <b id="over-best">0</b></div><div>{@star} +<b id="over-coins">0</b></div></div>
+      <p id="over-ranks" class="over-ranks hidden"></p>
+      <ul id="over-rewards"></ul>
+      <button id="btn-double" class="btn gold hidden">x2</button>
+      <button id="btn-retry" class="btn primary" data-i18n="over.retry">DE NOVO</button>
+      <button id="btn-share" class="btn share" data-i18n="over.share">{@share} DESAFIAR AMIGOS</button>
+      <button id="btn-over-ranking" class="btn hidden" data-i18n="rank.view">{@trophy} Ver ranking</button>
+      <button id="btn-menu" class="btn" data-i18n="common.menu">MENU</button>
+    </section>
+
+    <section id="settings" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-settings-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">← Voltar</button>
+        <h2 data-i18n="settings.title">Configurações</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div class="setting">
+        <label for="vol-music"><span data-i18n="settings.music">{@music} Música</span><b id="vol-music-val">100%</b></label>
+        <input id="vol-music" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <div class="setting">
+        <label for="vol-sfx"><span data-i18n="settings.sfx">{@sound} Efeitos</span><b id="vol-sfx-val">100%</b></label>
+        <input id="vol-sfx" type="range" min="0" max="100" step="5" value="100" />
+      </div>
+      <button id="btn-vibration" class="setting toggle" role="switch" aria-checked="true"><span data-i18n="settings.vibration">{@vibrate} Vibração</span><i></i></button>
+      <button id="btn-reduce-motion" class="setting toggle" role="switch" aria-checked="false"><span data-i18n="settings.reduceMotion">{@moon} Reduzir tremor/flash</span><i></i></button>
+      <button id="btn-left-handed" class="setting toggle" role="switch" aria-checked="false"><span data-i18n="settings.leftHanded">{@hand} Botões à esquerda</span><i></i></button>
+      <button id="btn-notifications" class="setting toggle hidden" role="switch" aria-checked="true"><span data-i18n="settings.notifications">{@sound} Lembretes</span><i></i></button>
+      <p id="settings-msg" class="tiny"></p>
+      <button id="btn-controls" class="setting toggle lang"><span data-i18n="settings.controls">{@gear} Controle</span><b id="controls-value"></b></button>
+      <button id="btn-lang" class="setting toggle lang"><span data-i18n="settings.lang">{@globe} Idioma</span><b data-i18n="settings.langValue">Português</b></button>
+    </section>
+
+    <section id="challenge" class="screen paged opaque hidden">
+      <header class="screen-head">
+        <button id="btn-challenge-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">← Voltar</button>
+        <h2 data-i18n="challenge.title">Desafio do dia</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div id="ch-play" class="ch-block">
+        <h3 id="ch-date" class="ch-date"></h3>
+        <p id="ch-streak" class="ch-streak"></p>
+        <div id="ch-play-podium" class="podium"></div>
+        <button id="btn-ch-play" class="btn primary play-big" data-i18n="menu.play">JOGAR</button>
+        <p id="ch-start-msg" class="tiny" role="status"></p>
+        <button id="btn-ch-play-ranking" class="btn-link" data-i18n="challenge.ranking">Ranking do desafio</button>
+        <p id="ch-ends" class="tiny"></p>
+      </div>
+      <div id="ch-done" class="ch-block hidden">
+        <div class="ch-result">
+          <b id="ch-score">0</b>
+          <span id="ch-corners"></span>
+          <span id="ch-rank" class="ch-rank"></span>
+        </div>
+        <p id="ch-msg" class="sub"></p>
+        <div id="ch-podium" class="podium"></div>
+        <div id="ch-near" class="near hidden"></div>
+        <p id="ch-next" class="tiny"></p>
+        <button id="btn-ch-share" class="btn share" data-i18n="over.share">{@share} DESAFIAR AMIGOS</button>
+        <button id="btn-ch-ranking" class="btn-link" data-i18n="rank.view">{@trophy} Ver ranking</button>
+      </div>
+    </section>
+
+    <section id="world" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-world-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">← Voltar</button>
+        <h2 data-i18n="ranking.title">Ranking</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div id="world-tabs" class="tabs" role="tablist">
+        <button data-tab="today" role="tab" data-i18n="rank.today">Hoje</button>
+        <button data-tab="week" role="tab" data-i18n="rank.week">Semana</button>
+        <button data-tab="all" role="tab" data-i18n="rank.all">Sempre</button>
+        <button data-tab="daily" role="tab" data-i18n="rank.daily">Desafio</button>
+        <button data-tab="league" role="tab" class="hidden" data-i18n="rank.league">Liga</button>
+      </div>
+      <div id="world-state" class="world-state">
+        <p id="world-msg" class="sub"></p>
+        <button id="btn-world-signin" class="btn primary hidden"></button>
+      </div>
+      <div id="world-podium" class="podium"></div>
+      <ol id="world-list"></ol>
+      <div id="world-near" class="near hidden"></div>
+      <div id="world-foot" class="world-foot">
+        <p id="world-resets" class="tiny"></p>
+        <button id="btn-world-mine" class="btn-link" data-i18n="rank.mine">Seus melhores</button>
+        <button id="btn-world-native" class="btn-link tiny"></button>
+      </div>
+    </section>
+
+    <section id="ranking" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-ranking-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">← Voltar</button>
+        <h2 data-i18n="rank.mine">Seus melhores</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div class="stats"><div><span data-i18n="menu.best">Recorde</span> <b id="rank-best">0</b></div><div>{@star} <b id="rank-coins">0</b></div><div><span class="heart">{@heart}</span> <b id="rank-lives">0</b></div></div>
+      <div class="sub" id="rank-zone">Zona máxima: 1</div>
+      <p class="sub" data-i18n="ranking.top10">Suas 10 melhores partidas</p>
+      <p id="rank-empty" class="sub hidden" data-i18n="ranking.empty">Jogue uma partida para entrar no ranking!</p>
+      <ol id="rank-list"></ol>
+    </section>
+
+    <section id="goals" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-goals-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">← Voltar</button>
+        <h2 data-i18n="goals.title">Missões</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <h3 data-i18n="goals.daily">Missões de hoje</h3>
+      <ul id="mission-list" class="goal-list"></ul>
+      <p id="goals-bonus" class="sub"></p>
+      <p class="tiny" data-i18n="goals.reset">Novas missões amanhã</p>
+      <h3 data-i18n="goals.week">Missões da semana</h3>
+      <ul id="week-list" class="goal-list"></ul>
+      <p id="week-bonus" class="sub"></p>
+      <p id="week-reset" class="tiny"></p>
+      <h3 data-i18n="goals.streak">Sequência de dias</h3>
+      <ul id="streak-cal" class="streak-cal"></ul>
+      <p id="streak-freeze" class="tiny"></p>
+      <h3 id="ach-title"></h3>
+      <ul id="ach-list" class="goal-list"></ul>
+    </section>
+
+    <section id="shop" class="screen paged hidden">
+      <header class="screen-head">
+        <button id="btn-shop-back" class="head-back" data-i18n="common.backTop" aria-label="Voltar" data-i18n-aria="common.back">← Voltar</button>
+        <h2 data-i18n="shop.title">Cow'Shop</h2>
+        <span class="head-spacer"></span>
+      </header>
+      <div class="stats"><div>{@star} <b id="shop-coins">0</b></div></div>
+      <div id="hangar" class="hangar">
+        <canvas id="hangar-canvas" class="hangar-canvas"></canvas>
+        <div class="hangar-info">
+          <small data-i18n="hangar.title">SEU CARRO</small>
+          <b id="hangar-name"></b>
+          <small id="hangar-perk" class="hangar-perk"></small>
+          <small id="hangar-count" class="hangar-count"></small>
+          <span id="hangar-gear" class="gear-chips"></span>
+          <small id="hangar-note" class="hangar-note"></small>
+        </div>
+      </div>
+      <div class="tabs shop-tabs" role="tablist">
+        <button data-shop="cars" role="tab" data-i18n="shop.tabCars">Carros</button>
+        <button data-shop="gear" role="tab" data-i18n="shop.tabGear">Equip.</button>
+        <button data-shop="powers" role="tab" data-i18n="shop.tabPowers">Poderes</button>
+        <button data-shop="offers" role="tab" data-i18n="shop.tabOffers">CowStars</button>
+      </div>
+      <div id="shop-msg" class="sub"></div>
+      <div class="shop-pane" data-pane="cars">
+        <div id="skins"></div>
+      </div>
+      <div class="shop-pane" data-pane="gear">
+        <p id="gear-sub" class="tiny"></p>
+        <div id="gear-shop" class="gear-shop"></div>
+      </div>
+      <div class="shop-pane" data-pane="powers">
+        <button id="btn-buy-life" class="offer life-offer"><div><b data-i18n="shop.extraLife">{@heart} Vida extra</b><small id="life-sub"></small></div><span class="price" id="life-price"></span></button>
+        <p class="tiny" data-i18n="shop.powersSub">Use durante a partida tocando na barra.</p>
+        <div id="boost-shop" class="boost-shop"></div>
+      </div>
+      <div class="shop-pane" data-pane="offers">
+        <div id="offers"></div>
+        <div id="store-status" class="tiny"></div>
+        <button id="btn-restore" class="link" data-i18n="shop.restore">Restaurar compras</button>
+      </div>
+    </section>
+
+    <div id="need-stars" class="sheet hidden" role="dialog" aria-modal="true">
+      <div class="sheet-box">
+        <b id="need-stars-title"></b>
+        <small id="need-stars-sub" data-i18n="shop.needStarsSub">Pegue um pacote de CowStars ou continue jogando para juntar.</small>
+        <div id="need-stars-packs"></div>
+        <button id="btn-need-stars-close" class="btn small" data-i18n="common.notNow">Agora não</button>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+    <div id="reward-pop" class="pop hidden" role="dialog" aria-modal="true">
+      <div class="pop-card">
+        <h3 id="reward-title"></h3>
+        <ul id="reward-list"></ul>
+        <p id="reward-next" class="tiny"></p>
+        <button id="btn-reward-ok" class="btn primary" data-i18n="ladder.claim">PEGAR PRÊMIO</button>
+      </div>
+    </div>
+  </body>
+</html>
