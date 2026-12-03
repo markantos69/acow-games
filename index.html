@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acow Games · Jogue Sky Stack grátis</title>
-<meta name="description" content="Jogue a demo do Sky Stack agora, direto no navegador, sem baixar nada. Jogos indie feitos no Brasil pela Acow Games.">
-<meta property="og:title" content="Sky Stack · jogue a demo grátis">
-<meta property="og:description" content="Um toque pra soltar o bloco. Um bloco torto e desaba tudo. Jogue agora, sem baixar.">
+<title>Acow Games · Jogue grátis no navegador</title>
+<meta name="description" content="Jogue as demos de Sky Stack, Orbit Hop e Neon Drift direto no navegador, sem baixar nada. Jogos indie feitos no Brasil pela Acow Games.">
+<meta property="og:title" content="Acow Games · 3 jogos grátis no navegador">
+<meta property="og:description" content="Sky Stack, Orbit Hop e Neon Drift. Jogue agora, sem baixar.">
 <meta property="og:image" content="img/sky-stack.png">
 <link rel="icon" href="img/sky-stack.png">
 <style>
@@ -23,6 +23,14 @@ h1{font-size:34px;line-height:1.05;margin:14px 0 6px;text-wrap:balance}
 .play:active{transform:translateY(4px);box-shadow:0 4px 0 #4a1fa8}
 .note{font-size:13px;color:var(--mut);margin:12px 0 0}
 .shot{display:block;width:62%;margin:18px auto 0;border-radius:18px;border:3px solid rgba(255,255,255,.12)}
+.pick{display:grid;gap:12px;margin-top:14px}
+.pg{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;padding:14px;color:var(--ink);text-decoration:none;box-shadow:0 12px 36px rgba(0,0,0,.4)}
+.pg img{width:72px;height:72px;border-radius:16px;flex:none}
+.pg div{flex:1;min-width:0;text-align:left}
+.pg b{display:block;font-size:20px}
+.pg span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.pg i{font-style:normal;flex:none;background:linear-gradient(135deg,var(--purple),var(--pink));font-weight:900;font-size:15px;padding:12px 14px;border-radius:14px;box-shadow:0 5px 0 #4a1fa8}
+.pg:active i{transform:translateY(3px);box-shadow:0 2px 0 #4a1fa8}
 h2{font-size:15px;letter-spacing:2px;color:var(--mut);margin:34px 4px 12px}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g{background:var(--card);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px}
@@ -39,22 +47,18 @@ footer a{color:var(--mut)}
 <body>
 <main>
   <div class="brand">ACOW GAMES 🐮</div>
-  <section class="hero">
-    <img class="icon" src="img/sky-stack.png" alt="Ícone do Sky Stack" width="96" height="96">
-    <h1>Sky Stack</h1>
-    <p class="sub">Um toque pra soltar o bloco. Um bloco torto… e desaba tudo. Até que andar você chega?</p>
-    <a class="play" href="sky-stack/">▶ JOGAR DEMO AGORA</a>
-    <p class="note">Grátis · direto no navegador · sem baixar nada</p>
-    <img class="shot" src="img/sky-shot.jpg" alt="Tela do Sky Stack: torre de blocos sendo empilhada" loading="lazy">
-  </section>
+  <h1 style="text-align:center">Jogue grátis agora</h1>
+  <p class="sub" style="text-align:center">Direto no navegador · sem baixar nada</p>
+  <nav class="pick">
+    <a class="pg" href="sky-stack/"><img src="img/sky-stack.png" alt=""><div><b>Sky Stack</b><span>Empilhe blocos até onde der</span></div><i>▶ JOGAR</i></a>
+    <a class="pg" href="orbit-hop/"><img src="img/orbit-hop.png" alt=""><div><b>Orbit Hop</b><span>Salte de planeta em planeta</span></div><i>▶ JOGAR</i></a>
+    <a class="pg" href="neon-drift/"><img src="img/neon-drift.png" alt=""><div><b>Neon Drift</b><span>Segure, derrape, não bata</span></div><i>▶ JOGAR</i></a>
+  </nav>
 
-  <h2>EM BREVE NO CELULAR</h2>
+  <h2>EM BREVE</h2>
   <div class="games">
     <div class="g"><img src="img/matchup.png" alt=""><div><b>MatchUp</b><small>em breve</small></div></div>
-    <a class="g" href="orbit-hop/" style="text-decoration:none;color:inherit;border:2px solid var(--pink)"><img src="img/orbit-hop.png" alt=""><div><b>Orbit Hop</b><small>▶ JOGAR DEMO</small></div></a>
     <div class="g"><img src="img/pongzord.png" alt=""><div><b>Pongzord</b><small>em breve</small></div></div>
-    <div class="g"><img src="img/sky-stack.png" alt=""><div><b>Sky Stack completo</b><small>em breve</small></div></div>
-    <a class="g" href="neon-drift/"><img src="img/neon-drift.png" alt=""><div><b>Neon Drift</b><small>▶ jogar demo</small></div></a>
   </div>
 
   <a class="ig" href="https://www.instagram.com/acow.games/" target="_blank" rel="noopener">Siga @acow.games para saber dos lançamentos</a>
