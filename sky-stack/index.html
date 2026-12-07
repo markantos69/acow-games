@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#4aa3ff" />
     <title>Sky Stack</title>
-    <script type="module" crossorigin src="./assets/index-DzVWVf1r.js"></script>
+    <script type="module" crossorigin src="./assets/index-B_gNmc5K.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-Bt2UUG9X.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Bc532cJx.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-B5u3fip7.css">
   </head>
   <body>
     <div id="studio-intro"><video src="intro/acow-intro.mp4" playsinline preload="auto" disablepictureinpicture></video></div>
@@ -23,7 +23,7 @@
       <div id="combo-badge" class="combo-badge hidden" aria-live="polite"></div>
       <div id="powers"></div>
       <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-tip"></div></div>
-      <div id="hint" class="hidden"><div class="hand"></div><span data-i18n="hud.hint">TOQUE para soltar o bloco</span></div>
+      <div id="hint" class="hidden"><div class="hand"></div><span id="hint-label" data-i18n="hud.hint">TOQUE para soltar o bloco</span></div>
     </div>
 
     <section id="menu" class="screen">
@@ -31,8 +31,11 @@
         <button id="btn-wheel" class="wheel-btn"><span id="wheel-label" data-i18n="menu.wheel">🎡 ROLETA</span><b class="wheel-badge" data-i18n="menu.wheelBadge">GRÁTIS</b></button>
         <button id="btn-settings" class="icon-btn menu-gear" aria-label="Configurações" data-i18n-aria="menu.settingsAria">⚙</button>
       </div>
-      <h1>SKY<br /><span>STACK</span></h1>
-      <p class="sub" data-i18n="menu.sub">Empilhe até a galáxia</p>
+      <div class="menu-poster">
+        <canvas id="menu-art" aria-hidden="true" width="760" height="416"></canvas>
+        <div class="poster-title"><h1>SKY<br /><span>STACK</span></h1></div>
+      </div>
+      <p class="menu-tagline sub" data-i18n="menu.sub">Empilhe até a galáxia</p>
       <div class="menu-stats">
         <div id="menu-streak" class="streak"></div>
         <div class="menu-best"><span data-i18n="menu.best">Recorde</span> <b id="menu-best">0</b></div>
@@ -83,29 +86,29 @@
       <div id="choose-cards"></div>
     </section>
 
-    <section id="continue" class="screen hidden">
-      <h2 data-i18n="continue.title">Quase!</h2>
-      <p class="sub" data-i18n="continue.sub">A torre volta como estava</p>
-      <button id="btn-continue" class="btn primary"><span id="continue-label">❤ USAR VIDA</span> <small id="continue-tag"></small></button>
-      <button id="btn-continue-buy" class="btn gold hidden"><span id="continue-buy-label"></span> <small id="continue-buy-note"></small></button>
-      <button id="btn-continue-ad" class="btn ad hidden" data-i18n="continue.ad">📺 CONTINUAR VENDO ANÚNCIO</button>
-      <p id="continue-msg" class="tiny"></p>
-      <p id="continue-limit" class="tiny"></p>
-      <button id="btn-skip" class="btn" data-i18n="continue.skip">Não, obrigado</button>
-    </section>
-
     <section id="over" class="screen hidden">
       <h2 id="over-title" data-i18n="over.title">Desabou!</h2>
       <div id="new-best" class="badge hidden">NOVO RECORDE!</div>
       <div id="over-rank" class="badge rank hidden"></div>
-      <div class="big" id="over-score">0</div>
+      <div class="score-ticket">
+        <div class="big" id="over-score">0</div>
+        <span class="score-unit" data-i18n="hud.unit">andares</span>
+      </div>
       <div class="sub" id="over-cause"></div>
       <div id="over-grid" class="grid hidden"></div>
       <div class="stats"><div><span data-i18n="menu.best">Recorde</span> <b id="over-best">0</b></div><div>★ +<b id="over-coins">0</b></div></div>
+      <button id="btn-retry" class="btn primary" data-i18n="over.retry">JOGAR DE NOVO</button>
+      <details id="continue-options" class="hidden">
+        <summary class="btn" data-i18n="continue.title">Continuar esta torre</summary>
+        <button id="btn-continue" class="btn"><span id="continue-label">❤ USAR VIDA</span> <small id="continue-tag"></small></button>
+        <button id="btn-continue-buy" class="btn gold hidden"><span id="continue-buy-label"></span> <small id="continue-buy-note"></small></button>
+        <button id="btn-continue-ad" class="btn ad hidden" data-i18n="continue.ad">📺 CONTINUAR VENDO ANÚNCIO</button>
+        <p id="continue-msg" class="tiny"></p>
+        <p id="continue-limit" class="tiny"></p>
+      </details>
       <ul id="over-rewards"></ul>
       <button id="btn-double" class="btn gold hidden">×2 ★</button>
       <p id="over-ranks" class="over-ranks hidden"></p>
-      <button id="btn-retry" class="btn primary" data-i18n="over.retry">DE NOVO</button>
       <button id="btn-over-loadout" class="btn" data-i18n="loadout.title">🎒 Mochila</button>
       <button id="btn-share" class="btn share" data-i18n="over.share">📤 DESAFIAR AMIGOS</button>
       <button id="btn-over-ranking" class="btn hidden" data-i18n="rank.view">🏆 Ver ranking</button>
