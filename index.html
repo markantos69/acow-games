@@ -10,49 +10,60 @@
 <meta property="og:image" content="https://markantos69.github.io/acow-games/img/acow-share.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐮</text></svg>">
 <style>
-:root{--bg:#0d0720;--card:#1a1035;--ink:#fff;--mut:#b9add6;--pink:#ff4fd8;--purple:#7b3ff2;--gold:#ffd23f}
+:root{--bg:#101014;--ink:#f3ead7;--mut:#bdb5a4;--teal:#2bb5a8;--red:#e8364f;--gold:#f6c744}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2a1560 0%,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg) radial-gradient(rgba(243,234,215,.11) 1.5px,transparent 1.6px) 0 0/16px 16px;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
-.brand{font-weight:900;letter-spacing:3px;font-size:14px;color:var(--mut);text-align:center}
-.hero{margin-top:14px;background:var(--card);border-radius:28px;padding:22px 18px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.hero img.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-h1{font-size:34px;line-height:1.05;margin:14px 0 6px;text-wrap:balance}
+.brand{font-weight:900;letter-spacing:5px;font-size:14px;color:var(--gold);text-align:center}
+.cow{display:block;width:150px;margin:10px auto 0}
+h1{font-size:38px;font-weight:900;line-height:1.05;margin:6px 0 6px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal)}
 .sub{color:var(--mut);font-size:16px;margin:0 auto 16px;max-width:34ch}
-.play{display:block;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;text-decoration:none;font-weight:900;font-size:22px;padding:18px;border-radius:18px;box-shadow:0 8px 0 #4a1fa8}
-.play:active{transform:translateY(4px);box-shadow:0 4px 0 #4a1fa8}
-.note{font-size:13px;color:var(--mut);margin:12px 0 0}
-.shot{display:block;width:62%;margin:18px auto 0;border-radius:18px;border:3px solid rgba(255,255,255,.12)}
-.pick{display:grid;gap:12px;margin-top:14px}
-.pg{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;padding:14px;color:var(--ink);text-decoration:none;box-shadow:0 12px 36px rgba(0,0,0,.4)}
-.pg img{width:72px;height:72px;border-radius:16px;flex:none}
+.pick{display:grid;gap:14px;margin-top:14px}
+.pg{display:flex;align-items:center;gap:14px;background:var(--gold);border:3px solid var(--bg);outline:3px solid var(--ink);border-radius:10px;padding:12px;color:var(--bg);text-decoration:none}
+.pg:nth-child(2){background:var(--teal)}.pg:nth-child(3){background:var(--red)}
+.pg img{width:72px;height:72px;border-radius:8px;border:3px solid var(--bg);flex:none}
 .pg div{flex:1;min-width:0;text-align:left}
-.pg b{display:block;font-size:20px}
-.pg span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.pg i{font-style:normal;flex:none;background:linear-gradient(135deg,var(--purple),var(--pink));font-weight:900;font-size:15px;padding:12px 14px;border-radius:14px;box-shadow:0 5px 0 #4a1fa8}
-.pg:active i{transform:translateY(3px);box-shadow:0 2px 0 #4a1fa8}
-h2{font-size:15px;letter-spacing:2px;color:var(--mut);margin:34px 4px 12px}
+.pg b{display:block;font-size:21px;font-weight:900}
+.pg span{display:block;font-size:13px;font-weight:700;margin-top:2px}
+.pg i{font-style:normal;flex:none;background:var(--bg);color:var(--ink);font-weight:900;font-size:15px;padding:12px 14px;border-radius:6px}
+.pg:active{transform:translateY(3px)}
+h2{font-size:15px;letter-spacing:4px;color:var(--gold);margin:34px 4px 12px}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.g{background:var(--card);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px}
-.g img{width:52px;height:52px;border-radius:12px;flex:none}
+.g{border:2px solid var(--ink);border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px}
+.g img{width:52px;height:52px;border-radius:8px;flex:none}
 .g b{display:block;font-size:15px}
-.g small{color:var(--gold);font-weight:700;font-size:12px}
-a.g{color:var(--ink);text-decoration:none}
-.ig{display:block;margin-top:22px;text-align:center;color:#fff;font-weight:800;text-decoration:none;border:2px solid rgba(255,255,255,.25);padding:14px;border-radius:16px}
+.g small{color:var(--red);font-weight:700;font-size:12px}
+.ig{display:block;margin-top:22px;text-align:center;color:var(--ink);font-weight:800;text-decoration:none;border:2px solid var(--ink);padding:14px;border-radius:10px}
 footer{margin-top:26px;text-align:center;font-size:12px;color:var(--mut)}
 footer a{color:var(--mut)}
-@media (max-width:360px){.games{grid-template-columns:1fr}h1{font-size:28px}}
+@media (max-width:360px){.games{grid-template-columns:1fr}h1{font-size:30px}}
 </style>
 </head>
 <body>
 <main>
-  <div class="brand">ACOW GAMES 🐮</div>
-  <h1 style="text-align:center">Baixe grátis agora</h1>
+  <div class="brand">ACOW GAMES</div>
+  <svg class="cow" viewBox="-190 -150 380 440" aria-hidden="true"><path transform="translate(-150,-90)" d="M0,-22 Q0,0 22,0 Q0,0 0,22 Q0,0 -22,0 Q0,0 0,-22Z" fill="#f6c744"/><path transform="translate(160,40)" d="M0,-16 Q0,0 16,0 Q0,0 0,16 Q0,0 -16,0 Q0,0 0,-16Z" fill="#f3ead7"/><g transform="translate(0,0) rotate(-4) scale(1)">
+  <rect x="-58" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(14 -35 180)"/><rect x="14" y="170" width="46" height="96" rx="23" fill="#e8364f" transform="rotate(-22 37 180)"/>
+  <rect x="-66" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(14 -35 180)"/><rect x="8" y="236" width="56" height="34" rx="17" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(-22 37 180)"/>
+  <rect x="-138" y="62" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(-38 -60 82)"/><rect x="40" y="76" width="100" height="40" rx="20" fill="#e8364f" transform="rotate(28 60 96)"/>
+  <circle cx="-128" cy="18" r="25" fill="#f6c744"/><circle cx="140" cy="140" r="25" fill="#f6c744"/>
+  <rect x="-74" y="56" width="148" height="150" rx="56" fill="#e8364f"/><rect x="-34" y="104" width="68" height="46" rx="10" fill="#f3ead7"/>
+  <circle cx="-16" cy="127" r="8" fill="#2bb5a8"/><circle cx="14" cy="127" r="8" fill="#f6c744"/>
+  <path d="M-62,-62 Q-100,-112 -64,-128 Q-66,-92 -34,-80Z" fill="#f6c744"/><path d="M62,-62 Q100,-112 64,-128 Q66,-92 34,-80Z" fill="#f6c744"/>
+  <ellipse cx="-92" cy="-28" rx="30" ry="18" fill="#f3ead7" transform="rotate(-24 -92 -28)"/><ellipse cx="92" cy="-28" rx="30" ry="18" fill="#101014" stroke="#f3ead7" stroke-width="5" transform="rotate(24 92 -28)"/>
+  <circle r="86" fill="#f3ead7"/>
+  <path d="M18,-84 Q92,-70 84,-6 Q52,6 26,-22 Q4,-50 18,-84Z" fill="#101014"/>
+  <circle cx="-30" cy="-22" r="10" fill="#101014"/><circle cx="44" cy="-26" r="13" fill="#f3ead7"/><circle cx="44" cy="-26" r="7" fill="#101014"/>
+  <ellipse cx="4" cy="38" rx="52" ry="36" fill="#f6c744"/><circle cx="-14" cy="30" r="6" fill="#101014"/><circle cx="22" cy="30" r="6" fill="#101014"/>
+  <path d="M-16,50 Q4,66 26,50" stroke="#101014" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g></svg>
+  <h1 style="text-align:center">Baixe grátis <em>agora</em></h1>
   <p class="sub" style="text-align:center">Na App Store · grátis para iPhone</p>
   <nav class="pick">
-    <a class="pg" href="https://apps.apple.com/br/app/sky-stack/id6836867023"><img src="img/sky-stack.png" alt=""><div><b>Sky Stack</b><span>Empilhe blocos até onde der</span></div><i>⬇ BAIXAR</i></a>
-    <a class="pg" href="https://apps.apple.com/br/app/orbit-hop/id6836866732"><img src="img/orbit-hop.png" alt=""><div><b>Orbit Hop</b><span>Salte de planeta em planeta</span></div><i>⬇ BAIXAR</i></a>
-    <a class="pg" href="https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773"><img src="img/neon-drift.png" alt=""><div><b>Neon Drift</b><span>Segure, derrape, não bata</span></div><i>⬇ BAIXAR</i></a>
+    <a class="pg" href="https://apps.apple.com/br/app/sky-stack/id6836867023"><img src="img/sky-stack.png" alt=""><div><b>Sky Stack</b><span>Empilhe blocos até onde der</span></div><i>BAIXAR</i></a>
+    <a class="pg" href="https://apps.apple.com/br/app/orbit-hop/id6836866732"><img src="img/orbit-hop.png" alt=""><div><b>Orbit Hop</b><span>Salte de planeta em planeta</span></div><i>BAIXAR</i></a>
+    <a class="pg" href="https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773"><img src="img/neon-drift.png" alt=""><div><b>Neon Drift</b><span>Segure, derrape, não bata</span></div><i>BAIXAR</i></a>
   </nav>
 
   <h2>EM BREVE</h2>
