@@ -59,9 +59,9 @@ footer a{color:var(--mut)}
   <path d="M-16,50 Q4,66 26,50" stroke="#101014" stroke-width="6" fill="none" stroke-linecap="round"/>
   </g></svg>
   <h1 style="text-align:center">Baixe grátis <em>agora</em></h1>
-  <p class="sub" style="text-align:center">Na App Store · grátis para iPhone</p>
+  <p class="sub" style="text-align:center">Grátis na App Store e no Google Play</p>
   <nav class="pick">
-    <a class="pg" href="https://apps.apple.com/br/app/sky-stack/id6836867023"><img src="img/sky-stack.png" alt=""><div><b>Sky Stack</b><span>Empilhe blocos até onde der</span></div><i>BAIXAR</i></a>
+    <a class="pg" href="https://apps.apple.com/br/app/sky-stack/id6836867023" data-play="https://play.google.com/store/apps/details?id=com.marcosovernigo.skystack"><img src="img/sky-stack.png" alt=""><div><b>Sky Stack</b><span>Empilhe blocos até onde der</span></div><i>BAIXAR</i></a>
     <a class="pg" href="https://apps.apple.com/br/app/orbit-hop/id6836866732"><img src="img/orbit-hop.png" alt=""><div><b>Orbit Hop</b><span>Salte de planeta em planeta</span></div><i>BAIXAR</i></a>
     <a class="pg" href="https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773"><img src="img/neon-drift.png" alt=""><div><b>Neon Drift</b><span>Segure, derrape, não bata</span></div><i>BAIXAR</i></a>
   </nav>
@@ -76,5 +76,6 @@ footer a{color:var(--mut)}
   <a class="ig" href="https://www.instagram.com/acow.games/" target="_blank" rel="noopener">Siga @acow.games para saber dos lançamentos</a>
   <footer>© 2026 Acow Games · Privacidade: <a href="https://markantos69.github.io/sky-stack-privacidade/">Sky Stack</a> · <a href="https://markantos69.github.io/orbit-hop-privacidade/">Orbit Hop</a> · <a href="https://markantos69.github.io/neon-drift-privacidade/">Neon Drift</a></footer>
 </main>
+<script>if(/android/i.test(navigator.userAgent))document.querySelectorAll(".pg").forEach(e=>{if(e.dataset.play)e.href=e.dataset.play;else e.querySelector("i").textContent="SÓ IPHONE"})</script>
 </body>
 </html>
