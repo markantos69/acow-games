@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar Neon Drift</title>
+<script>
+// Link do botão "Saiba mais" dos anúncios: Android vai para o Google Play, iPhone/iPad para a App Store, o resto para a página do jogo.
+var ua = navigator.userAgent;
+var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+location.replace(/Android/i.test(ua) ? "https://play.google.com/store/apps/details?id=com.marcosovernigo.neondrift"
+  : ios ? "https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773" : "../../app/neon-drift/");
+</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<p>Neon Drift, grátis</p>
+<p><a href="https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773">App Store (iPhone)</a></p>
+<p><a href="https://play.google.com/store/apps/details?id=com.marcosovernigo.neondrift">Google Play (Android)</a></p>
+</body>
+</html>
