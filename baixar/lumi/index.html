@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar Lumi</title>
+<script>
+// Link do botão "Saiba mais" dos anúncios: iPhone/iPad vai para a App Store, o resto para a página dos jogos (Lumi ainda não está no Google Play).
+var ua = navigator.userAgent;
+var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+location.replace(ios ? "https://apps.apple.com/br/app/lumi-livros-animados/id6845125053" : "../../");
+</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<p>Lumi, livros animados para crianças, grátis</p>
+<p><a href="https://apps.apple.com/br/app/lumi-livros-animados/id6845125053">App Store (iPhone e iPad)</a></p>
+</body>
+</html>
