@@ -20,17 +20,15 @@ h1{font-size:38px;font-weight:900;line-height:1.05;margin:6px 0 6px;text-wrap:ba
 h1 em{font-style:normal;color:var(--teal)}
 .sub{color:var(--mut);font-size:16px;margin:0 auto 16px;max-width:34ch}
 .pick{display:grid;gap:14px;margin-top:14px}
-.pg{display:flex;align-items:center;gap:14px;background:var(--gold);border:3px solid var(--bg);outline:3px solid var(--ink);border-radius:10px;padding:12px;color:var(--bg);position:relative}
+.pg{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--gold);border:3px solid var(--bg);outline:3px solid var(--ink);border-radius:10px;padding:12px;color:var(--bg);position:relative}
 .pg:nth-child(2){background:var(--teal)}.pg:nth-child(3){background:var(--red)}
 .pg img{width:72px;height:72px;border-radius:8px;border:3px solid var(--bg);flex:none}
 .pg div{flex:1;min-width:0;text-align:left}
 .pg b{display:block;font-size:21px;font-weight:900}
 .pg span{display:block;font-size:13px;font-weight:700;margin-top:2px}
 .pg .t{color:inherit;text-decoration:none}.pg .t::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0}
-.pg .lj{flex:none;width:100px;display:flex;flex-wrap:wrap;justify-content:center;background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 4px 0}
-.pg i{font-style:normal;flex-basis:100%;text-align:center;font-weight:900;font-size:15px}
-.lj a{position:relative;width:46px;height:44px;background:center/24px no-repeat}
-.lj a[href*="apps.apple.com"]{background-image:url("img/app-store.svg")}.lj a[href*="play.google.com"]{background-image:url("img/google-play.svg")}
+.pg .lj{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.lj a{position:relative;line-height:0}.pg .lj img{width:auto;height:40px;border:0;border-radius:0}
 .pg:active{transform:translateY(3px)}
 h2{font-size:15px;letter-spacing:4px;color:var(--gold);margin:34px 4px 12px}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -41,7 +39,7 @@ h2{font-size:15px;letter-spacing:4px;color:var(--gold);margin:34px 4px 12px}
 .ig{display:block;margin-top:22px;text-align:center;color:var(--ink);font-weight:800;text-decoration:none;border:2px solid var(--ink);padding:14px;border-radius:10px}
 footer{margin-top:26px;text-align:center;font-size:12px;color:var(--mut)}
 footer a{color:var(--mut)}
-@media (max-width:360px){.pg{gap:10px}.pg img{width:56px;height:56px}.pg div{overflow-wrap:anywhere}.games{grid-template-columns:1fr}h1{font-size:30px}}
+@media (max-width:360px){.games{grid-template-columns:1fr}h1{font-size:30px}}
 </style>
 </head>
 <body>
@@ -65,10 +63,10 @@ footer a{color:var(--mut)}
   <h1 style="text-align:center">Baixe grátis <em>agora</em></h1>
   <p class="sub" style="text-align:center">Grátis na App Store e no Google Play</p>
   <nav class="pick">
-    <div class="pg"><img src="img/sky-stack.png" alt=""><div><a class="t" href="https://apps.apple.com/br/app/sky-stack/id6836867023"><b>Sky Stack</b></a><span>Empilhe blocos até onde der</span></div><div class="lj"><i>BAIXAR</i><a href="https://apps.apple.com/br/app/sky-stack/id6836867023" aria-label="Baixar Sky Stack na App Store"></a><a href="https://play.google.com/store/apps/details?id=com.marcosovernigo.skystack" aria-label="Baixar Sky Stack no Google Play"></a></div></div>
-    <div class="pg"><img src="img/orbit-hop.png" alt=""><div><a class="t" href="https://apps.apple.com/br/app/orbit-hop/id6836866732"><b>Orbit Hop</b></a><span>Salte de planeta em planeta</span></div><div class="lj"><i>BAIXAR</i><a href="https://apps.apple.com/br/app/orbit-hop/id6836866732" aria-label="Baixar Orbit Hop na App Store"></a><a href="https://play.google.com/store/apps/details?id=com.marcosovernigo.orbithop" aria-label="Baixar Orbit Hop no Google Play"></a></div></div>
-    <div class="pg"><img src="img/neon-drift.png" alt=""><div><a class="t" href="https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773"><b>Neon Drift</b></a><span>Segure, derrape, não bata</span></div><div class="lj"><i>BAIXAR</i><a href="https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773" aria-label="Baixar Neon Drift na App Store"></a><a href="https://play.google.com/store/apps/details?id=com.marcosovernigo.neondrift" aria-label="Baixar Neon Drift no Google Play"></a></div></div>
-    <div class="pg"><img src="img/lumi.png" alt=""><div><a class="t" href="https://apps.apple.com/br/app/lumi-livros-animados/id6845125053"><b>Lumi</b></a><span>Livros animados para crianças</span></div><div class="lj"><i>BAIXAR</i><a href="https://apps.apple.com/br/app/lumi-livros-animados/id6845125053" aria-label="Baixar Lumi na App Store"></a></div></div>
+    <div class="pg"><img src="img/sky-stack.png" alt=""><div><a class="t" href="https://apps.apple.com/br/app/sky-stack/id6836867023"><b>Sky Stack</b></a><span>Empilhe blocos até onde der</span></div><div class="lj"><a href="https://apps.apple.com/br/app/sky-stack/id6836867023"><img src="img/selos/app-store-pt.svg" alt="Baixar Sky Stack na App Store"></a><a href="https://play.google.com/store/apps/details?id=com.marcosovernigo.skystack"><img src="img/selos/google-play-pt.png" alt="Sky Stack disponível no Google Play"></a></div></div>
+    <div class="pg"><img src="img/orbit-hop.png" alt=""><div><a class="t" href="https://apps.apple.com/br/app/orbit-hop/id6836866732"><b>Orbit Hop</b></a><span>Salte de planeta em planeta</span></div><div class="lj"><a href="https://apps.apple.com/br/app/orbit-hop/id6836866732"><img src="img/selos/app-store-pt.svg" alt="Baixar Orbit Hop na App Store"></a><a href="https://play.google.com/store/apps/details?id=com.marcosovernigo.orbithop"><img src="img/selos/google-play-pt.png" alt="Orbit Hop disponível no Google Play"></a></div></div>
+    <div class="pg"><img src="img/neon-drift.png" alt=""><div><a class="t" href="https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773"><b>Neon Drift</b></a><span>Segure, derrape, não bata</span></div><div class="lj"><a href="https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773"><img src="img/selos/app-store-pt.svg" alt="Baixar Neon Drift na App Store"></a><a href="https://play.google.com/store/apps/details?id=com.marcosovernigo.neondrift"><img src="img/selos/google-play-pt.png" alt="Neon Drift disponível no Google Play"></a></div></div>
+    <div class="pg"><img src="img/lumi.png" alt=""><div><a class="t" href="https://apps.apple.com/br/app/lumi-livros-animados/id6845125053"><b>Lumi</b></a><span>Livros animados para crianças</span></div><div class="lj"><a href="https://apps.apple.com/br/app/lumi-livros-animados/id6845125053"><img src="img/selos/app-store-pt.svg" alt="Baixar Lumi na App Store"></a></div></div>
   </nav>
 
   <h2>EM BREVE</h2>
@@ -78,8 +76,8 @@ footer a{color:var(--mut)}
   </div>
 
   <a class="ig" href="https://www.instagram.com/acow.games/" target="_blank" rel="noopener">Siga @acow.games para saber dos lançamentos</a>
-  <footer>© 2026 Acow Games · Privacidade: <a href="https://markantos69.github.io/sky-stack-privacidade/">Sky Stack</a> · <a href="https://markantos69.github.io/orbit-hop-privacidade/">Orbit Hop</a> · <a href="https://markantos69.github.io/neon-drift-privacidade/">Neon Drift</a></footer>
+  <footer>© 2026 Acow Games · Privacidade: <a href="https://markantos69.github.io/sky-stack-privacidade/">Sky Stack</a> · <a href="https://markantos69.github.io/orbit-hop-privacidade/">Orbit Hop</a> · <a href="https://markantos69.github.io/neon-drift-privacidade/">Neon Drift</a><br><br>Apple, o logo da Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países. Google Play e o logo do Google Play são marcas da Google LLC.</footer>
 </main>
-<script>if(/android/i.test(navigator.userAgent))document.querySelectorAll(".pg").forEach(e=>{const p=e.querySelector('.lj a[href*="play.google.com"]');if(p){e.querySelector(".t").href=p.href;p.previousElementSibling.before(p)}else e.querySelector("i").textContent="SÓ IPHONE"})</script>
+<script>if(/android/i.test(navigator.userAgent))document.querySelectorAll(".pg").forEach(e=>{const p=e.querySelector('.lj a[href*="play.google.com"]');if(p)e.querySelector(".t").href=p.href;else e.querySelector("span").textContent+=" · só iPhone"})</script>
 </body>
 </html>
