@@ -18,7 +18,9 @@ main{max-width:480px;margin:0 auto;padding:28px 16px 40px;text-align:center}
 .icon{width:120px;height:120px;border-radius:27px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 h1{font-size:36px;margin:16px 0 6px}
 p{color:var(--mut);font-size:17px;margin:0 auto 22px;max-width:32ch}
-.store{display:block;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:900;font-size:22px;padding:18px;border-radius:10px;box-shadow:6px 6px 0 var(--red)}
+.store{display:block;background:var(--gold);color:var(--bg);text-decoration:none;font-weight:900;font-size:20px;padding:18px 10px;border-radius:10px;box-shadow:6px 6px 0 var(--red)}
+.store::before{content:"";display:inline-block;width:1.2em;height:1.2em;margin-right:.45em;vertical-align:-.22em;background:currentColor;-webkit-mask:var(--loja) center/contain no-repeat;mask:var(--loja) center/contain no-repeat}
+.store[href*="apps.apple.com"]{--loja:url("../../img/app-store.svg")}.store[href*="play.google.com"]{--loja:url("../../img/google-play.svg")}
 .store:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--red)}
 .free{font-size:13px;color:var(--mut);margin-top:12px}
 .demo{display:block;margin-top:18px;color:var(--ink);font-weight:800;text-decoration:none;border:2px solid var(--ink);padding:14px;border-radius:10px}
