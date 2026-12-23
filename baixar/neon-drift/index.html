@@ -8,7 +8,8 @@
 // Link do botão "Saiba mais" dos anúncios: Android vai para o Google Play, iPhone/iPad para a App Store, o resto para a página do jogo.
 var ua = navigator.userAgent;
 var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-location.replace(/Android/i.test(ua) ? "https://play.google.com/store/apps/details?id=com.marcosovernigo.neondrift&referrer=utm_source%3Dinstagram%26utm_medium%3Danuncio%26utm_campaign%3Dbaixar"
+var de = new URLSearchParams(location.search).get("de") === "youtube" ? "youtube" : "instagram"; // separa os downloads no Google Play
+location.replace(/Android/i.test(ua) ? "https://play.google.com/store/apps/details?id=com.marcosovernigo.neondrift&referrer=utm_source%3D" + de + "%26utm_medium%3Danuncio%26utm_campaign%3Dbaixar"
   : ios ? "https://apps.apple.com/br/app/neon-drift-jogo-de-drift/id6845067773" : "../../app/neon-drift/");
 </script>
 </head>
